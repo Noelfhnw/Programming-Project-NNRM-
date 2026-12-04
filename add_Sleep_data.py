@@ -177,7 +177,9 @@ Which value do you want to enter or change for {day} night?
                 if len(fall_asleep_data) == 4:
                     fall_asleep_data = "0" + fall_asleep_data
             while not compare_time_to_fall_asleep_with_sleep_duration(fall_asleep_data,bedtime_data, wake_up_data):
-                print("Invalid input! --> HH:MM format")
+                print("")
+                print("Time to fall asleep cannot be longer than sleepduration!")
+                print("")
                 fall_asleep_data = input(f"How long did it take you to fall asleep on {day} (HH:MM): ")
                 if len(fall_asleep_data) == 4:
                     fall_asleep_data = "0" + fall_asleep_data
@@ -294,7 +296,7 @@ def compare_time_to_fall_asleep_with_sleep_duration(fall_asleep_data,bedtime_dat
     sleepduration = wake_up_data_minutes - bedtime_data_minutes
     if sleepduration < 0:
         sleepduration +=24*60
-    elif sleepduration <= time_to_fall_asleep_minutes:
+    if sleepduration <= time_to_fall_asleep_minutes:
         return False
     return True
     
