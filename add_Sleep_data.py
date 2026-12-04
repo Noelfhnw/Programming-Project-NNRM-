@@ -76,13 +76,13 @@ def enter_data(data):
 
 For which day do you want to enter or change data?
 
-1. Monday
-2. Tuesday
-3. Wednesday
-4. Thursday
-5. Friday
-6. Saturday
-7. Sunday
+1. Monday night     (Mon->Tue)
+2. Tuesday night    (Tue->Wed)
+3. Wednesday night  (Wed->Thu)
+4. Thursday night   (Thu->Fri)
+5. Friday night     (Fri->Sat)
+6. Saturday night   (Sat->Sun)
+7. Sunday night     (Sun->Mon)
 
     """)
     chosen_day =input("Choose a day (1-7): ")
@@ -112,7 +112,7 @@ For which day do you want to enter or change data?
         print(f"""
 === Enter changing Data ===
     
-Which value do you want to enter or change for {day}?
+Which value do you want to enter or change for {day} night?
     
 1. Bedtime
 2. Wake-up time
