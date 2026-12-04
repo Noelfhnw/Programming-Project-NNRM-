@@ -176,6 +176,11 @@ Which value do you want to enter or change for {day}?
                 fall_asleep_data = input(f"How long did it take you to fall asleep on {day} (HH:MM): ")
                 if len(fall_asleep_data) == 4:
                     fall_asleep_data = "0" + fall_asleep_data
+            while not compare_time_to_fall_asleep_with_sleep_duration(fall_asleep_data,bedtime_data, wake_up_data):
+                print("Invalid input! --> HH:MM format")
+                fall_asleep_data = input(f"How long did it take you to fall asleep on {day} (HH:MM): ")
+                if len(fall_asleep_data) == 4:
+                    fall_asleep_data = "0" + fall_asleep_data
             data[day]["Minutes to fall asleep"]= transform_input_time_to_fall_asleep_in_min(fall_asleep_data)
             save_data(data)
 
@@ -257,6 +262,42 @@ def transform_input_time_to_fall_asleep_in_min(fall_asleep_data):
     minutes = int(minutes_text)
     time_to_fall_asleep_minutes = hours_in_minutes + minutes
     return time_to_fall_asleep_minutes  
+
+
+def transform_input_bedtime_data_in_min(bedtime_data):
+    hours_text = bedtime_data[0:2]
+    minutes_text = bedtime_data[3:5]
+    if not hours_text.isdigit() or not minutes_text.isdigit():
+        return False
+    hours = int(hours_text)
+    hours_in_minutes = hours* 60
+    minutes = int(minutes_text)
+    bedtime_data_minutes = hours_in_minutes + minutes
+    return bedtime_data_minutes 
+
+def transform_input_wake_up_data_in_min(wake_up_data):
+    hours_text = wake_up_data[0:2]
+    minutes_text = wake_up_data[3:5]
+    if not hours_text.isdigit() or not minutes_text.isdigit():
+        return False
+    hours = int(hours_text)
+    hours_in_minutes = hours* 60
+    minutes = int(minutes_text)
+    wake_up_data_minutes = hours_in_minutes + minutes
+    return wake_up_data_minutes 
+
+
+def compare_time_to_fall_asleep_with_sleep_duration(fall_asleep_data,bedtime_data, wake_up_data):
+    time_to_fall_asleep_minutes = transform_input_time_to_fall_asleep_in_min(fall_asleep_data)
+    bedtime_data_minutes = transform_input_bedtime_data_in_min(bedtime_data)
+    wake_up_data_minutes = transform_input_wake_up_data_in_min(wake_up_data)
+    sleepduration = wake_up_data_minutes - bedtime_data_minutes
+    if sleepduration < 0:
+        sleepduration +=24*60
+    elif sleepduration <= time_to_fall_asleep_minutes:
+        return False
+    return True
+    
 
 def input_valid_morning_rating(morning_rating_data):
     if len(morning_rating_data) != 1:
