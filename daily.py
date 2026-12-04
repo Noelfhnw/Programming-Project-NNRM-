@@ -54,7 +54,7 @@ def caffeine_alcohol_Y_N_forData():
 
 #(1=miserable, 2=bad, 3=okay, 4=good, 5=very good)
 def morning_rating_forData():
-    morning_rating_d_Data = data_d[day_d]["Morning rating"]
+    morning_rating_d_Data = int(data_d[day_d]["Morning rating"])
     if morning_rating_d_Data == 1:
         return("You woke up feeling miserable (1) this morning. Hopefully tonight brings better rest!")
     elif morning_rating_d_Data == 2:
